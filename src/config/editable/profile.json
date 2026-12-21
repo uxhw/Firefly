@@ -1,31 +1,31 @@
 {
-	"avatar": "/uploads/images/avatar.avif",
-	"name": "XiaYe",
-	"bio": "Hello, I'm XiaYe.",
-	"links": [
-		{
-			"name": "GitHub",
-			"icon": "fa7-brands:github",
-			"url": "https://github.com/CuteLeaf",
-			"showName": false
-		},
-		{
-			"name": "Email",
-			"icon": "fa7-solid:envelope",
-			"url": "mailto:xiaye@msn.com",
-			"showName": false
-		},
-		{
-			"name": "RSS",
-			"icon": "fa7-solid:rss",
-			"url": "/rss/",
-			"showName": false
-		},
-		{
-			"name": "Atom",
-			"icon": "fa7-solid:atom",
-			"url": "/atom/",
-			"showName": false
-		}
-	]
+  "avatar": "/uploads/images/avatar.avif",
+  "name": "XiaYe",
+  "bio": "Hello, I'm XiaYe. (Pages CMS edit check)",
+  "links": [
+    {
+      "name": "GitHub",
+      "icon": "fa7-brands:github",
+      "url": "https://github.com/CuteLeaf",
+      "showName": false
+    },
+    {
+      "name": "Email",
+      "icon": "fa7-solid:envelope",
+      "url": "mailto:xiaye@msn.com",
+      "showName": false
+    },
+    {
+      "name": "RSS",
+      "icon": "fa7-solid:rss",
+      "url": "/rss/",
+      "showName": false
+    },
+    {
+      "name": "Atom",
+      "icon": "fa7-solid:atom",
+      "url": "/atom/",
+      "showName": false
+    }
+  ]
 }
