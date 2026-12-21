@@ -3,20 +3,20 @@
 	"playerEnable": true,
 	"src": {
 		"desktop": [
-			"assets/images/DesktopWallpaper/d1.avif",
-			"assets/images/DesktopWallpaper/d2.avif",
-			"assets/images/DesktopWallpaper/d3.avif",
-			"assets/images/DesktopWallpaper/d4.avif",
-			"assets/images/DesktopWallpaper/d5.avif",
-			"assets/images/DesktopWallpaper/d6.avif"
+			"/uploads/images/wallpapers/desktop/d1.avif",
+			"/uploads/images/wallpapers/desktop/d2.avif",
+			"/uploads/images/wallpapers/desktop/d3.avif",
+			"/uploads/images/wallpapers/desktop/d4.avif",
+			"/uploads/images/wallpapers/desktop/d5.avif",
+			"/uploads/images/wallpapers/desktop/d6.avif"
 		],
 		"mobile": [
-			"assets/images/MobileWallpaper/m1.avif",
-			"assets/images/MobileWallpaper/m2.avif",
-			"assets/images/MobileWallpaper/m3.avif",
-			"assets/images/MobileWallpaper/m4.avif",
-			"assets/images/MobileWallpaper/m5.avif",
-			"assets/images/MobileWallpaper/m6.avif"
+			"/uploads/images/wallpapers/mobile/m1.avif",
+			"/uploads/images/wallpapers/mobile/m2.avif",
+			"/uploads/images/wallpapers/mobile/m3.avif",
+			"/uploads/images/wallpapers/mobile/m4.avif",
+			"/uploads/images/wallpapers/mobile/m5.avif",
+			"/uploads/images/wallpapers/mobile/m6.avif"
 		],
 		"playerUrl": "https://bed.twoleaf.cn/file/1785658612716_firefly.mp4"
 	},

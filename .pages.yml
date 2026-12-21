@@ -664,15 +664,9 @@ content:
                     max: 12
                   unique: true
               - name: playerUrl
-                type: file
-                label: 背景视频文件
-                options:
-                  media: videos
-                  maxsize: 20MB
-                  extensions:
-                    - mp4
-                    - webm
-                description: 上传到“背景视频”媒体库；留空或关闭“启用背景视频”可停用。需要远程视频时可到高级源码设置 JSON。
+                type: string
+                label: 背景视频地址
+                description: 先到左侧“背景视频”媒体库上传，再粘贴 `/uploads/videos/文件名`；也可填写远程 HTTPS 视频地址。留空或关闭“启用背景视频”可停用。
           - name: common
             type: object
             label: 通用外观
