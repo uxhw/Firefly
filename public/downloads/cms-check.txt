@@ -1,2 +1,0 @@
-Pages CMS upload / download end-to-end check.
-This temporary file should be listed on /downloads/ and removed after verification.
