@@ -23,6 +23,27 @@
  */
 import type { FontDefinition, FontSelectionConfig } from "@/types/fontConfig";
 
+// 本地字体子集对应的字符范围，与 @fontsource 字体的 CSS 保持一致。
+const fontSubsets = {
+	latin:
+		"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+	cyrillic: "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116",
+};
+
+// 直接使用本地字体包中的 WOFF2 文件，避免开发启动时访问外部字体 CDN。
+function localFontVariants(packageName: string, weights: string[]) {
+	return weights.flatMap((weight) =>
+		Object.entries(fontSubsets).map(([subset, unicodeRange]) => ({
+			src: [
+				`@fontsource/${packageName}/files/${packageName}-${subset}-${weight}-normal.woff2`,
+			],
+			weight,
+			style: "normal",
+			unicodeRange: unicodeRange.split(","),
+		})),
+	);
+}
+
 // ─── Astro Font API 字体定义 ───────────────────────────────
 // 适用于 Astro Font API 的字体配置，支持自动下载、缓存和优化加载
 // 本地开发调试的情况下，修改后需要每次重启开发服务器才能生效
@@ -30,28 +51,33 @@ export const fontsList: FontDefinition[] = [
 	{
 		name: "Zen Maru Gothic",
 		cssVariable: "--font-zen-maru-gothic",
-		provider: "fontsource",
-		weights: ["300", "400", "500", "600", "700"],
-		styles: ["normal"],
-		subsets: ["latin", "cyrillic"],
+		provider: "local",
+		options: {
+			variants: localFontVariants("zen-maru-gothic", [
+				"300",
+				"400",
+				"500",
+				"700",
+			]),
+		},
 		fallbacks: ["sans-serif"],
 	},
 	{
 		name: "Inter",
 		cssVariable: "--font-inter",
-		provider: "fontsource",
-		weights: ["300", "400", "500", "600", "700"],
-		styles: ["normal"],
-		subsets: ["latin", "cyrillic"],
+		provider: "local",
+		options: {
+			variants: localFontVariants("inter", ["300", "400", "500", "600", "700"]),
+		},
 		fallbacks: ["sans-serif"],
 	},
 	{
 		name: "JetBrains Mono",
 		cssVariable: "--font-jetbrains-mono",
-		provider: "fontsource",
-		weights: ["400", "700"],
-		styles: ["normal"],
-		subsets: ["latin", "cyrillic"],
+		provider: "local",
+		options: {
+			variants: localFontVariants("jetbrains-mono", ["400", "700"]),
+		},
 		fallbacks: [
 			"ui-monospace",
 			"SFMono-Regular",

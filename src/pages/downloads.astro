@@ -1,0 +1,237 @@
+---
+import { readdirSync, statSync } from "node:fs";
+import { extname, join, relative, sep } from "node:path";
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import "@/styles/pages/common.css";
+
+type DownloadFile = {
+	name: string;
+	href: string;
+	extension: string;
+	size: string;
+};
+
+const downloadsRoot = join(process.cwd(), "public", "downloads");
+
+function formatSize(bytes: number): string {
+	if (bytes < 1024) return `${bytes} B`;
+	if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+	return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+function collectDownloads(directory: string): DownloadFile[] {
+	const files: DownloadFile[] = [];
+	for (const entry of readdirSync(directory, { withFileTypes: true })) {
+		if (entry.name.startsWith(".")) continue;
+		const fullPath = join(directory, entry.name);
+		if (entry.isDirectory()) {
+			files.push(...collectDownloads(fullPath));
+		} else if (entry.isFile()) {
+			const file = relative(downloadsRoot, fullPath).split(sep).join("/");
+			files.push({
+				name: file,
+				href: `/downloads/${file.split("/").map(encodeURIComponent).join("/")}`,
+				extension: extname(entry.name).slice(1).toUpperCase() || "FILE",
+				size: formatSize(statSync(fullPath).size),
+			});
+		}
+	}
+	return files;
+}
+
+const files = collectDownloads(downloadsRoot).sort((a, b) =>
+	a.name.localeCompare(b.name, "zh-CN", { numeric: true }),
+);
+---
+
+<MainGridLayout title="文件下载" description="公开分享的文件与小工具下载。">
+	<section class="page-shell downloads-page">
+		<header class="card-base page-header">
+			<div class="page-heading">
+				<div class="page-icon" aria-hidden="true">
+					<Icon name="material-symbols:download-rounded" />
+				</div>
+				<div>
+					<h2>文件下载</h2>
+					<p>这里收录我公开分享的资料、小工具和附件。</p>
+				</div>
+			</div>
+			<div class="page-count" aria-label="文件总数">
+				<Icon name="material-symbols:folder-open-rounded" />
+				<strong>{files.length}</strong>
+				<span>个文件</span>
+			</div>
+		</header>
+
+		<div class="card-base downloads-panel">
+			{
+				files.length > 0 ? (
+					<ul class="download-list">
+						{files.map((file) => (
+							<li>
+								<a class="download-item" href={file.href} download>
+									<span class="download-badge" aria-hidden="true">{file.extension.slice(0, 4)}</span>
+									<span class="download-info">
+										<span class="download-name">{file.name}</span>
+										<span class="download-meta">{file.size} · 点击下载</span>
+									</span>
+									<span class="download-action" aria-hidden="true">
+										<Icon name="material-symbols:download-rounded" />
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				) : (
+					<div class="download-empty">
+						<Icon name="material-symbols:folder-open-rounded" />
+						<p>暂时还没有可下载的文件，稍后再来看看吧。</p>
+					</div>
+				)
+			}
+			<p class="download-note">
+				<Icon name="material-symbols:info-outline-rounded" />
+				<span>文件由站长上传并公开分享；单个文件最大 20 MB。</span>
+			</p>
+		</div>
+	</section>
+</MainGridLayout>
+
+<style>
+	.downloads-page {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.downloads-page .page-header {
+		margin-bottom: 0;
+	}
+
+	.downloads-panel {
+		padding: 1.5rem 2rem;
+	}
+
+	.download-list {
+		display: grid;
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.download-item {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem 1.1rem;
+		border: 1px solid var(--line-divider);
+		border-radius: var(--radius-large);
+		color: var(--deep-text);
+		text-decoration: none;
+		transition:
+			border-color 0.2s ease,
+			background-color 0.2s ease,
+			transform 0.2s ease;
+	}
+
+	.download-item:hover {
+		border-color: var(--primary);
+		background: var(--btn-regular-bg);
+		transform: translateY(-1px);
+	}
+
+	.download-badge {
+		display: grid;
+		place-items: center;
+		width: 3.25rem;
+		height: 3.25rem;
+		flex: 0 0 3.25rem;
+		border-radius: 0.85rem;
+		background: color-mix(in srgb, var(--primary) 14%, transparent);
+		color: var(--primary);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.02em;
+	}
+
+	.download-info {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+		gap: 0.25rem;
+	}
+
+	.download-name {
+		overflow-wrap: anywhere;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+
+	.download-meta {
+		color: var(--content-meta);
+		font-size: 0.8rem;
+	}
+
+	.download-action {
+		display: grid;
+		place-items: center;
+		width: 2.3rem;
+		height: 2.3rem;
+		flex: 0 0 2.3rem;
+		border-radius: 9999px;
+		background: var(--primary);
+		color: white;
+		font-size: 1.25rem;
+	}
+
+	:global(:root.dark) .download-action {
+		color: rgb(0 0 0 / 70%);
+	}
+
+	.download-empty {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 3.5rem 1rem;
+		color: var(--content-meta);
+		font-size: 2.5rem;
+		text-align: center;
+	}
+
+	.download-empty p {
+		margin: 0;
+		font-size: 0.95rem;
+	}
+
+	.download-note {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin: 1.25rem 0 0;
+		color: var(--content-meta);
+		font-size: 0.78rem;
+	}
+
+	.download-note svg {
+		flex: 0 0 auto;
+		font-size: 1rem;
+	}
+
+	@media (max-width: 640px) {
+		.downloads-panel {
+			padding: 1.25rem;
+		}
+
+		.download-item {
+			align-items: flex-start;
+		}
+
+		.download-action {
+			display: none;
+		}
+	}
+</style>

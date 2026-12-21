@@ -1,0 +1,1208 @@
+# Firefly 的 Pages CMS 配置。
+# 日常编辑：个人资料、站点信息、壁纸与首页、文章、项目、动态。
+# 文件上传：左侧 Media → 下载文件；上传后重建完成即可在 /downloads/ 下载。
+# 高级配置使用源码编辑器，适合修改主题的其它专用设置。
+# content.merge: true 会保留表单未列出的内部字段。
+settings:
+  content:
+    merge: true
+media:
+  - name: images
+    label: 图片（头像 / 壁纸 / 封面）
+    input: public/uploads/images
+    output: /uploads/images
+    categories:
+      - image
+    rename: safe
+    maxsize: 10MB
+  - name: videos
+    label: 背景视频
+    input: public/uploads/videos
+    output: /uploads/videos
+    categories:
+      - video
+    rename: safe
+    maxsize: 20MB
+  - name: downloads
+    label: 下载文件（单文件 ≤20 MB）
+    input: public/downloads
+    output: /downloads
+    extensions:
+      - pdf
+      - zip
+      - 7z
+      - rar
+      - epub
+      - mobi
+      - docx
+      - xlsx
+      - pptx
+      - txt
+      - md
+      - csv
+      - json
+      - png
+      - jpg
+      - jpeg
+      - webp
+      - gif
+      - svg
+      - mp3
+      - m4a
+      - wav
+      - mp4
+      - webm
+    rename: false
+    maxsize: 20MB
+content:
+  - name: site-settings
+    label: 网站设置
+    type: group
+    items:
+      - name: profile
+        label: 个人资料
+        type: file
+        path: src/config/editable/profile.json
+        fields:
+          - name: avatar
+            type: image
+            label: 头像
+            options:
+              media: images
+              rename: safe
+              maxsize: 5MB
+              extensions:
+                - jpg
+                - jpeg
+                - png
+                - webp
+                - avif
+                - gif
+              description: 可上传新头像；推荐正方形，支持 JPG、PNG、WebP、AVIF、GIF。
+          - name: name
+            type: string
+            label: 名字
+            required: true
+            description: 显示在个人资料卡片中的昵称。
+          - name: bio
+            type: text
+            label: 个人签名
+          - name: links
+            type: object
+            label: 社交与联系链接
+            fields:
+              - name: name
+                type: string
+                label: 显示名称
+                required: true
+              - name: icon
+                type: string
+                label: 图标
+                required: true
+                description: Iconify 图标名，例如 `fa7-brands:github`、`fa7-solid:envelope`、`fa7-solid:rss`。
+              - name: url
+                type: string
+                label: 链接地址
+                required: true
+                description: 可以是网址、`mailto:` 邮箱链接或站内路径如 `/rss/`。
+              - name: showName
+                type: boolean
+                label: 显示文字名称
+                default: false
+            list: true
+            description: 可增删、上下调整显示顺序。
+      - name: site
+        label: 站点信息与布局
+        type: file
+        path: src/config/editable/site.json
+        fields:
+          - name: title
+            type: string
+            label: 站点标题
+            required: true
+            description: 用于浏览器标题、SEO 与侧边栏等位置。
+          - name: subtitle
+            type: string
+            label: 站点副标题
+          - name: site_url
+            type: string
+            label: 正式站点地址
+            required: true
+            description: 必须带 `https://`，末尾不要加 `/`。当前为 `https://ayakablog.092800.xyz`。
+          - name: description
+            type: text
+            label: 站点简介
+            description: 用于搜索摘要与分享卡片。
+          - name: keywords
+            type: string
+            label: 站点关键词
+            list: true
+          - name: themeColor
+            type: object
+            label: 主题色
+            fields:
+              - name: hue
+                type: number
+                label: 色相（0–360）
+                description: 0 红色、165 青绿色、200 青色、250 蓝色、345 粉色。
+              - name: defaultMode
+                type: select
+                label: 默认显示模式
+                options:
+                  values:
+                    - system
+                    - light
+                    - dark
+                description: "`system` 跟随系统；`light` 浅色；`dark` 深色。"
+          - name: pageWidth
+            type: number
+            label: 页面宽度（rem）
+          - name: card
+            type: object
+            label: 卡片样式
+            fields:
+              - name: border
+                type: boolean
+                label: 显示边框和阴影
+              - name: followTheme
+                type: boolean
+                label: 卡片样式跟随主题色
+          - name: favicon
+            type: object
+            label: 站点图标
+            fields:
+              - name: src
+                type: string
+                label: 图标路径
+              - name: theme
+                type: select
+                label: 适用主题
+                options:
+                  values:
+                    - light
+                    - dark
+              - name: sizes
+                type: string
+                label: 尺寸
+            list: true
+          - name: navbar
+            type: object
+            label: 导航栏
+            fields:
+              - name: logo
+                type: object
+                label: Logo
+                fields:
+                  - name: type
+                    type: select
+                    label: 类型
+                    options:
+                      values:
+                        - image
+                        - icon
+                        - url
+                  - name: value
+                    type: string
+                    label: 亮色值
+                    description: 图片路径、图标名或 URL。
+                  - name: valueDark
+                    type: string
+                    label: 暗色值
+                  - name: alt
+                    type: string
+                    label: 替代文字
+              - name: title
+                type: string
+                label: 导航栏标题
+                description: 留空则使用站点标题。
+              - name: widthFull
+                type: boolean
+                label: 占满屏幕宽度
+              - name: menuAlign
+                type: select
+                label: 菜单对齐
+                options:
+                  values:
+                    - left
+                    - center
+              - name: followTheme
+                type: boolean
+                label: 图标与标题跟随主题色
+              - name: navbarMode
+                type: select
+                label: 导航栏行为
+                options:
+                  values:
+                    - static
+                    - fixed
+                    - dynamic
+                description: "`static` 随页面滚动；`fixed` 始终固定；`dynamic` 下滑隐藏、上滑显示。"
+          - name: siteStartDate
+            type: date
+            label: 建站日期
+          - name: timezone
+            type: string
+            label: 站点时区
+            description: IANA 时区，例如 `Asia/Shanghai`。
+          - name: categoryBar
+            type: boolean
+            label: 显示分类快捷栏
+          - name: categoryStyle
+            type: select
+            label: 分类按钮样式
+            options:
+              values:
+                - pill
+                - rectangle
+          - name: tagStyle
+            type: select
+            label: 标签样式
+            options:
+              values:
+                - pill
+                - pill-gray
+                - rectangle
+          - name: foldArticle
+            type: boolean
+            label: 归档页折叠非最新年份
+          - name: postListLayout
+            type: object
+            label: 文章列表布局
+            fields:
+              - name: defaultMode
+                type: select
+                label: 桌面默认布局
+                options:
+                  values:
+                    - list
+                    - grid
+              - name: mobileDefaultMode
+                type: select
+                label: 手机默认布局
+                options:
+                  values:
+                    - list
+                    - grid
+              - name: coverPosition
+                type: select
+                label: 列表封面位置
+                options:
+                  values:
+                    - left
+                    - right
+              - name: descriptionLines
+                type: number
+                label: 摘要行数
+                description: 设为 0 不截断。
+              - name: showStatsIcons
+                type: boolean
+                label: 统计信息显示图标
+              - name: tagsPosition
+                type: select
+                label: 标签位置
+                options:
+                  values:
+                    - meta
+                    - bottom
+              - name: tagsBottomStyle
+                type: select
+                label: 底部标签样式
+                options:
+                  values:
+                    - chip
+                    - text
+              - name: meta
+                type: object
+                label: 元数据显示
+                fields:
+                  - name: showPublished
+                    type: boolean
+                    label: 显示发布日期
+                  - name: showCategory
+                    type: boolean
+                    label: 显示分类
+                  - name: showTags
+                    type: boolean
+                    label: 显示标签
+                  - name: tagCount
+                    type: number
+                    label: 显示标签数（0 为不限）
+                  - name: showWords
+                    type: boolean
+                    label: 显示字数
+                  - name: showReadingTime
+                    type: boolean
+                    label: 显示阅读时长
+              - name: stats
+                type: object
+                label: 卡片底部统计
+                fields:
+                  - name: showPublished
+                    type: boolean
+                    label: 显示发布日期
+                  - name: showWords
+                    type: boolean
+                    label: 显示字数
+                  - name: showReadingTime
+                    type: boolean
+                    label: 显示阅读时长
+              - name: grid
+                type: object
+                label: 网格布局
+                fields:
+                  - name: masonry
+                    type: boolean
+                    label: 启用瀑布流
+                  - name: columnWidth
+                    type: number
+                    label: 卡片最小宽度（px）
+                  - name: coverFullWidth
+                    type: boolean
+                    label: 封面贴满卡片边缘
+          - name: pagination
+            type: object
+            label: 分页
+            fields:
+              - name: postsPerPage
+                type: number
+                label: 每页文章数
+          - name: post
+            type: object
+            label: 文章详情页
+            fields:
+              - name: rehypeCallouts
+                type: object
+                label: 提示框（Callouts）
+                fields:
+                  - name: theme
+                    type: select
+                    label: 主题
+                    options:
+                      values:
+                        - github
+                        - obsidian
+                        - vitepress
+                        - docusaurus
+                  - name: enablePythonMarkdownAdmonitions
+                    type: boolean
+                    label: 兼容 Python-Markdown 提示框语法
+              - name: showLastModified
+                type: boolean
+                label: 显示上次编辑时间
+              - name: outdatedThreshold
+                type: number
+                label: 过期提醒阈值（天）
+              - name: share
+                type: boolean
+                label: 显示分享按钮
+              - name: postNavigation
+                type: boolean
+                label: 显示上一篇 / 下一篇
+              - name: relatedPosts
+                type: boolean
+                label: 显示相关推荐
+              - name: randomPosts
+                type: boolean
+                label: 显示随机推荐
+              - name: generateOgImages
+                type: boolean
+                label: 生成分享封面图
+              - name: immersiveReading
+                type: object
+                label: 沉浸阅读
+                fields:
+                  - name: enable
+                    type: boolean
+                    label: 显示沉浸阅读按钮
+                  - name: defaultOn
+                    type: boolean
+                    label: 进入文章默认开启
+                  - name: tocEnabled
+                    type: boolean
+                    label: 显示目录栏
+                  - name: tocPosition
+                    type: select
+                    label: 目录栏位置
+                    options:
+                      values:
+                        - left
+                        - right
+          - name: bilibili
+            type: object
+            label: 哔哩哔哩
+            fields:
+              - name: uid
+                type: string
+                label: 用户 UID
+          - name: bangumi
+            type: object
+            label: 番组计划
+            fields:
+              - name: userId
+                type: string
+                label: 用户 ID
+              - name: mode
+                type: select
+                label: 数据模式
+                options:
+                  values:
+                    - static
+                    - dynamic
+              - name: apiUrl
+                type: string
+                label: API 地址
+              - name: subjectBaseUrl
+                type: string
+                label: 条目详情地址前缀
+              - name: categoryOrder
+                type: string
+                label: 分类优先顺序
+                list: true
+                description: 可选值：`anime`、`book`、`music`、`game`。
+              - name: nsfw
+                type: select
+                label: NSFW 处理
+                options:
+                  values:
+                    - off
+                    - blur
+                    - hide
+          - name: vndb
+            type: object
+            label: VNDB
+            fields:
+              - name: userId
+                type: string
+                label: 用户 ID
+              - name: mode
+                type: select
+                label: 数据模式
+                options:
+                  values:
+                    - static
+                    - dynamic
+              - name: downloadCovers
+                type: boolean
+                label: 构建时下载封面到本站
+              - name: apiUrl
+                type: string
+                label: API 地址
+              - name: vnBaseUrl
+                type: string
+                label: 条目详情地址前缀
+              - name: nsfw
+                type: select
+                label: NSFW 处理
+                options:
+                  values:
+                    - off
+                    - blur
+                    - hide
+            description: 私密列表访问令牌属于敏感信息，不在此表单中；如需配置，请使用本地环境变量，不要提交到公开仓库。
+          - name: mal
+            type: object
+            label: MyAnimeList
+            fields:
+              - name: username
+                type: string
+                label: 用户名
+              - name: clientId
+                type: string
+                label: Client ID
+              - name: apiUrl
+                type: string
+                label: API 地址
+              - name: animeBaseUrl
+                type: string
+                label: 动画详情地址前缀
+              - name: mangaBaseUrl
+                type: string
+                label: 漫画详情地址前缀
+              - name: nsfw
+                type: select
+                label: NSFW 处理
+                options:
+                  values:
+                    - off
+                    - blur
+                    - hide
+          - name: imageOptimization
+            type: object
+            label: 图片优化
+            fields:
+              - name: formats
+                type: select
+                label: 输出格式
+                options:
+                  values:
+                    - avif
+                    - webp
+                    - both
+              - name: quality
+                type: number
+                label: 压缩质量（1–100）
+              - name: noReferrerDomains
+                type: string
+                label: 不发送 Referer 的图片域名
+                list: true
+          - name: feed
+            type: object
+            label: RSS / Atom 订阅
+            fields:
+              - name: contentMode
+                type: select
+                label: 订阅内容
+                options:
+                  values:
+                    - full
+                    - summary
+          - name: lang
+            type: select
+            label: 站点语言
+            options:
+              values:
+                - zh_CN
+                - zh_TW
+                - en
+                - ja
+                - ru
+                - ko
+                - es
+          - name: pages
+            type: object
+            label: 页面开关
+            fields:
+              - name: friends
+                type: boolean
+                label: 友链
+              - name: guestbook
+                type: boolean
+                label: 留言板
+              - name: dynamic
+                type: boolean
+                label: 动态
+              - name: projects
+                type: boolean
+                label: 项目
+              - name: gallery
+                type: boolean
+                label: 相册
+              - name: booknav
+                type: boolean
+                label: 书签导航
+              - name: bilibili
+                type: boolean
+                label: 哔哩哔哩
+              - name: bangumi
+                type: boolean
+                label: 番组计划
+              - name: vndb
+                type: boolean
+                label: VNDB
+              - name: mal
+                type: boolean
+                label: MyAnimeList
+              - name: sponsor
+                type: boolean
+                label: 打赏
+            description: 关闭的页面返回 404 并隐藏对应导航。部分平台页面还需要在高级配置中填入自己的 ID。
+      - name: appearance
+        label: 壁纸与首页外观
+        type: file
+        path: src/config/editable/appearance.json
+        fields:
+          - name: mode
+            type: select
+            label: 壁纸模式
+            options:
+              values:
+                - banner
+                - fullscreen
+                - overlay
+                - none
+            description: "`banner` 横幅壁纸；`fullscreen` 全屏壁纸；`overlay` 透明覆盖；`none` 纯色背景。"
+          - name: playerEnable
+            type: boolean
+            label: 启用背景视频
+          - name: src
+            type: object
+            label: 壁纸与背景视频
+            fields:
+              - name: desktop
+                type: image
+                label: 桌面壁纸
+                options:
+                  media: images
+                  rename: safe
+                  maxsize: 10MB
+                  extensions:
+                    - jpg
+                    - jpeg
+                    - png
+                    - webp
+                    - avif
+                    - gif
+                  multiple:
+                    max: 12
+                  unique: true
+                  description: 上传或选择多张；配置多张时随机显示或轮播。
+              - name: mobile
+                type: image
+                label: 手机壁纸
+                options:
+                  media: images
+                  rename: safe
+                  maxsize: 10MB
+                  extensions:
+                    - jpg
+                    - jpeg
+                    - png
+                    - webp
+                    - avif
+                    - gif
+                  multiple:
+                    max: 12
+                  unique: true
+              - name: playerUrl
+                type: file
+                label: 背景视频文件
+                options:
+                  media: videos
+                  maxsize: 20MB
+                  extensions:
+                    - mp4
+                    - webm
+                description: 上传到“背景视频”媒体库；留空或关闭“启用背景视频”可停用。需要远程视频时可到高级源码设置 JSON。
+          - name: common
+            type: object
+            label: 通用外观
+            fields:
+              - name: dimOpacity
+                type: number
+                label: 横幅遮罩暗度（0–1）
+              - name: playerMode
+                type: select
+                label: 多视频播放方式
+                options:
+                  values:
+                    - order
+                    - random
+              - name: homeText
+                type: object
+                label: 首页横幅文字
+                fields:
+                  - name: enable
+                    type: boolean
+                    label: 显示首页横幅文字
+                  - name: title
+                    type: string
+                    label: 主标题
+                  - name: titleSize
+                    type: string
+                    label: 主标题字号
+                    description: CSS 长度，例如 `4.5rem`。
+                  - name: subtitle
+                    type: string
+                    label: 副标题列表
+                    list: true
+                    description: 打字机模式会循环显示；关闭打字机后每次刷新随机显示一条。
+                  - name: subtitleSize
+                    type: string
+                    label: 副标题字号
+                  - name: typewriter
+                    type: object
+                    label: 打字机效果
+                    fields:
+                      - name: enable
+                        type: boolean
+                        label: 启用打字机效果
+                      - name: speed
+                        type: number
+                        label: 打字速度（毫秒）
+                      - name: deleteSpeed
+                        type: number
+                        label: 删除速度（毫秒）
+                      - name: pauseTime
+                        type: number
+                        label: 打完后停顿（毫秒）
+                  - name: linksEnable
+                    type: boolean
+                    label: 显示横幅下方图标
+                  - name: links
+                    type: object
+                    label: 横幅下方链接
+                    fields:
+                      - name: name
+                        type: string
+                        label: 名称
+                      - name: icon
+                        type: string
+                        label: Iconify 图标
+                      - name: url
+                        type: string
+                        label: 链接地址
+                      - name: showName
+                        type: boolean
+                        label: 显示文字名称
+                        default: false
+                    list: true
+              - name: carousel
+                type: object
+                label: 壁纸轮播
+                fields:
+                  - name: enable
+                    type: boolean
+                    label: 启用壁纸轮播
+                  - name: interval
+                    type: number
+                    label: 切换间隔（毫秒）
+                  - name: transitionEffect
+                    type: select
+                    label: 过渡效果
+                    options:
+                      values:
+                        - fade
+                        - zoom
+                        - slide
+                        - kenburns
+              - name: waves
+                type: object
+                label: 水波纹动画
+                fields:
+                  - name: enable
+                    type: object
+                    label: 设备开关
+                    fields:
+                      - name: desktop
+                        type: boolean
+                        label: 桌面端
+                      - name: mobile
+                        type: boolean
+                        label: 手机端
+              - name: gradient
+                type: object
+                label: 底部渐变过渡
+                fields:
+                  - name: enable
+                    type: object
+                    label: 设备开关
+                    fields:
+                      - name: desktop
+                        type: boolean
+                        label: 桌面端
+                      - name: mobile
+                        type: boolean
+                        label: 手机端
+                  - name: height
+                    type: string
+                    label: 渐变高度
+          - name: banner
+            type: object
+            label: 横幅模式
+            fields:
+              - name: position
+                type: string
+                label: 图片位置
+                description: CSS `object-position`，例如 `center`、`0% 20%`、`bottom`。
+              - name: postInfo
+                type: object
+                label: 文章页横幅信息
+                fields:
+                  - name: mode
+                    type: select
+                    label: 显示内容
+                    options:
+                      values:
+                        - description
+                        - meta
+              - name: navbar
+                type: object
+                label: 横幅页导航栏
+                fields:
+                  - name: transparentMode
+                    type: select
+                    label: 透明模式
+                    options:
+                      values:
+                        - semi
+                        - semifull
+                        - none
+                  - name: blur
+                    type: number
+                    label: 毛玻璃模糊度
+          - name: overlay
+            type: object
+            label: 透明覆盖模式
+            fields:
+              - name: zIndex
+                type: number
+                label: 层级
+              - name: opacity
+                type: number
+                label: 壁纸透明度（0–1）
+              - name: blur
+                type: number
+                label: 背景模糊度
+              - name: cardOpacity
+                type: number
+                label: 卡片透明度（0–1）
+          - name: fullscreen
+            type: object
+            label: 全屏模式
+            fields:
+              - name: layout
+                type: select
+                label: 布局模式
+                options:
+                  values:
+                    - classic
+                    - hero
+              - name: position
+                type: string
+                label: 图片位置
+              - name: navbar
+                type: object
+                label: 全屏模式导航栏
+                fields:
+                  - name: transparentMode
+                    type: select
+                    label: 透明模式
+                    options:
+                      values:
+                        - semi
+                        - semifull
+                  - name: blur
+                    type: number
+                    label: 毛玻璃模糊度
+              - name: blurRamp
+                type: object
+                label: 下滑模糊渐变
+                fields:
+                  - name: enable
+                    type: object
+                    label: 设备开关
+                    fields:
+                      - name: desktop
+                        type: boolean
+                        label: 桌面端
+                      - name: mobile
+                        type: boolean
+                        label: 手机端
+  - name: content
+    label: 文章与内容
+    type: group
+    items:
+      - name: posts
+        label: 文章
+        type: collection
+        path: src/content/posts
+        filename:
+          template: "{primary}.md"
+          field: true
+        create:
+          label: 新建文章
+        fields:
+          - name: title
+            type: string
+            label: 文章标题
+            required: true
+          - name: published
+            type: date
+            label: 发布日期
+            required: true
+          - name: updated
+            type: date
+            label: 更新日期
+          - name: draft
+            type: boolean
+            label: 草稿
+            default: false
+            description: 开启后不会发布到线上。
+          - name: pinned
+            type: boolean
+            label: 置顶
+            default: false
+          - name: description
+            type: text
+            label: 摘要
+          - name: image
+            type: image
+            label: 文章封面
+            options:
+              media: images
+              rename: safe
+              maxsize: 10MB
+              extensions:
+                - jpg
+                - jpeg
+                - png
+                - webp
+                - avif
+                - gif
+              description: 可上传新封面或保留已有相对路径；`api` 表示使用随机封面，需先在高级配置启用。
+          - name: tags
+            type: string
+            label: 标签
+            list: true
+          - name: category
+            type: string
+            label: 分类
+          - name: series
+            type: string
+            label: 系列名称
+          - name: seriesOrder
+            type: number
+            label: 系列内排序
+          - name: lang
+            type: string
+            label: 文章语言
+          - name: author
+            type: string
+            label: 作者
+          - name: sourceLink
+            type: string
+            label: 原文链接
+          - name: licenseName
+            type: string
+            label: 许可证名称
+          - name: licenseUrl
+            type: string
+            label: 许可证链接
+          - name: comment
+            type: boolean
+            label: 允许评论
+            default: true
+          - name: password
+            type: string
+            label: 访问密码
+            description: 留空表示不加密；这是主题的前端访问保护，不能用于存放真正的机密内容。
+          - name: passwordHint
+            type: string
+            label: 密码提示
+          - name: slug
+            type: string
+            label: 自定义 URL 别名
+            description: 留空则由文件名生成，修改后旧链接可能失效。
+          - name: body
+            type: code
+            label: 正文（Markdown / MDX 源码）
+            options:
+              format: markdown
+            description: 为保护 Mermaid、PlantUML、MDX 组件、代码块等主题扩展语法，正文使用源码编辑。保存后 Cloudflare 会自动重新构建。
+      - name: projects
+        label: 项目展示
+        type: collection
+        path: src/content/projects
+        filename:
+          template: "{primary}.md"
+          field: true
+        create:
+          label: 新建项目
+        fields:
+          - name: title
+            type: string
+            label: 项目名称
+            required: true
+          - name: published
+            type: date
+            label: 日期
+            required: true
+          - name: draft
+            type: boolean
+            label: 草稿
+            default: false
+          - name: order
+            type: number
+            label: 排序值
+          - name: description
+            type: text
+            label: 项目简介
+          - name: image
+            type: image
+            label: 项目封面
+            options:
+              media: images
+              rename: safe
+              maxsize: 10MB
+              extensions:
+                - jpg
+                - jpeg
+                - png
+                - webp
+                - avif
+                - gif
+          - name: tags
+            type: string
+            label: 标签
+            list: true
+          - name: link
+            type: object
+            label: 项目链接
+            fields:
+              - name: label
+                type: string
+                label: 文字
+              - name: icon
+                type: string
+                label: Iconify 图标
+              - name: value
+                type: string
+                label: 链接地址
+            list: true
+          - name: status
+            type: string
+            label: 项目状态
+            description: 例如 `planning`、`published`。
+          - name: lang
+            type: string
+            label: 语言
+          - name: slug
+            type: string
+            label: URL 别名
+          - name: body
+            type: code
+            label: 项目正文（Markdown / MDX 源码）
+            options:
+              format: markdown
+      - name: dynamic
+        label: 动态
+        type: collection
+        path: src/content/dynamic
+        operations:
+          create: false
+          rename: false
+          delete: false
+        fields:
+          - name: published
+            type: date
+            label: 发布时间
+            required: true
+            options:
+              time: true
+              timezone: Asia/Shanghai
+          - name: pinned
+            type: boolean
+            label: 置顶
+            default: false
+          - name: location
+            type: string
+            label: 地点
+          - name: body
+            type: code
+            label: 动态正文（Markdown 源码）
+            options:
+              format: markdown
+  - name: advanced
+    label: 高级配置（源码）
+    type: group
+    items:
+      - name: advanced-analytics
+        label: 统计与分析
+        type: file
+        path: src/config/analyticsConfig.ts
+        format: code
+      - name: advanced-announcement
+        label: 站点公告
+        type: file
+        path: src/config/announcementConfig.ts
+        format: code
+      - name: advanced-booknav
+        label: 书签导航
+        type: file
+        path: src/config/booknavConfig.ts
+        format: code
+      - name: advanced-comments
+        label: 评论系统
+        type: file
+        path: src/config/commentConfig.ts
+        format: code
+      - name: advanced-cover-images
+        label: 文章封面与随机图
+        type: file
+        path: src/config/coverImageConfig.ts
+        format: code
+      - name: advanced-display-settings
+        label: 前台显示设置面板
+        type: file
+        path: src/config/displaySettingsConfig.ts
+        format: code
+      - name: advanced-dynamic-settings
+        label: 动态页面设置
+        type: file
+        path: src/config/dynamicConfig.ts
+        format: code
+      - name: advanced-effects
+        label: 樱花等特效
+        type: file
+        path: src/config/effectsConfig.ts
+        format: code
+      - name: advanced-code-blocks
+        label: 代码块样式
+        type: file
+        path: src/config/expressiveCodeConfig.ts
+        format: code
+      - name: advanced-fonts
+        label: 字体设置
+        type: file
+        path: src/config/fontConfig.ts
+        format: code
+      - name: advanced-friends
+        label: 友链
+        type: file
+        path: src/config/friendsConfig.ts
+        format: code
+      - name: advanced-gallery
+        label: 相册配置
+        type: file
+        path: src/config/galleryConfig.ts
+        format: code
+      - name: advanced-license
+        label: 文章许可证
+        type: file
+        path: src/config/licenseConfig.ts
+        format: code
+      - name: advanced-mermaid
+        label: Mermaid 图表
+        type: file
+        path: src/config/mermaidConfig.ts
+        format: code
+      - name: advanced-music
+        label: 音乐播放器
+        type: file
+        path: src/config/musicConfig.ts
+        format: code
+      - name: advanced-navigation
+        label: 导航栏菜单
+        type: file
+        path: src/config/navBarConfig.ts
+        format: code
+      - name: advanced-mascot
+        label: 看板娘（Live2D / Spine）
+        type: file
+        path: src/config/pioConfig.ts
+        format: code
+      - name: advanced-plantuml
+        label: PlantUML 图表
+        type: file
+        path: src/config/plantumlConfig.ts
+        format: code
+      - name: advanced-sidebar
+        label: 侧边栏与小组件
+        type: file
+        path: src/config/sidebarConfig.ts
+        format: code
+      - name: advanced-sponsor
+        label: 打赏
+        type: file
+        path: src/config/sponsorConfig.ts
+        format: code
+      - name: advanced-about-markdown
+        label: 关于页正文
+        type: file
+        path: src/content/spec/about.md
+        format: code
+      - name: advanced-theme-source
+        label: 主题构建与集成源码
+        type: file
+        path: astro.config.mjs
+        format: code

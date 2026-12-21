@@ -1,0 +1,157 @@
+{
+	"title": "Firefly",
+	"subtitle": "Demo site",
+	"site_url": "https://ayakablog.092800.xyz",
+	"description": "Firefly 是一款基于 Astro 框架和 Fuwari 模板开发的清新美观且现代化个人博客主题模板，专为技术爱好者和内容创作者设计。该主题融合了现代 Web 技术栈，提供了丰富的功能模块和高度可定制的界面，让您能够轻松打造出专业且美观的个人博客网站。",
+	"keywords": [
+		"Firefly",
+		"Fuwari",
+		"Astro",
+		"ACGN",
+		"博客",
+		"技术博客",
+		"静态博客"
+	],
+	"themeColor": {
+		"hue": 165,
+		"defaultMode": "system"
+	},
+	"pageWidth": 100,
+	"card": {
+		"border": false,
+		"followTheme": false
+	},
+	"favicon": [
+		{
+			"src": "/favicon/firefly-32.png"
+		}
+	],
+	"navbar": {
+		"logo": {
+			"type": "image",
+			"value": "assets/images/logo/firefly-light.png",
+			"valueDark": "assets/images/logo/firefly-dark.png",
+			"alt": "🍀"
+		},
+		"title": "Firefly Blog",
+		"widthFull": false,
+		"menuAlign": "center",
+		"followTheme": false,
+		"navbarMode": "dynamic"
+	},
+	"siteStartDate": "2025-01-01",
+	"timezone": "Asia/Shanghai",
+	"categoryBar": true,
+	"categoryStyle": "rectangle",
+	"tagStyle": "pill",
+	"foldArticle": true,
+	"postListLayout": {
+		"defaultMode": "list",
+		"mobileDefaultMode": "grid",
+		"coverPosition": "right",
+		"descriptionLines": 2,
+		"showStatsIcons": true,
+		"tagsPosition": "bottom",
+		"tagsBottomStyle": "chip",
+		"meta": {
+			"showPublished": true,
+			"showCategory": true,
+			"showTags": true,
+			"tagCount": 3,
+			"showWords": false,
+			"showReadingTime": false
+		},
+		"stats": {
+			"showPublished": true,
+			"showWords": true,
+			"showReadingTime": true
+		},
+		"grid": {
+			"masonry": false,
+			"columnWidth": 320,
+			"coverFullWidth": false
+		}
+	},
+	"pagination": {
+		"postsPerPage": 10
+	},
+	"post": {
+		"rehypeCallouts": {
+			"theme": "github",
+			"enablePythonMarkdownAdmonitions": false
+		},
+		"showLastModified": true,
+		"outdatedThreshold": 30,
+		"share": true,
+		"postNavigation": true,
+		"relatedPosts": true,
+		"randomPosts": true,
+		"generateOgImages": true,
+		"immersiveReading": {
+			"enable": true,
+			"defaultOn": false,
+			"tocEnabled": true,
+			"tocPosition": "left"
+		}
+	},
+	"bilibili": {
+		"uid": "38932988"
+	},
+	"bangumi": {
+		"userId": "1143164",
+		"mode": "dynamic",
+		"apiUrl": "https://api.bangumi.pro",
+		"subjectBaseUrl": "https://api.bangumi.pro/subject/",
+		"categoryOrder": [
+			"anime",
+			"book",
+			"music",
+			"game"
+		],
+		"nsfw": "hide"
+	},
+	"vndb": {
+		"userId": "u358128",
+		"mode": "static",
+		"downloadCovers": false,
+		"apiUrl": "https://api.vndb.org/kana",
+		"vnBaseUrl": "https://vndb.org/",
+		"apiToken": "",
+		"nsfw": "hide"
+	},
+	"mal": {
+		"username": "cuteleaf",
+		"clientId": "\t0ef34371450f9c6c809deaadec6aa8f3",
+		"apiUrl": "https://api.myanimelist.net/v2",
+		"animeBaseUrl": "https://myanimelist.net/anime/",
+		"mangaBaseUrl": "https://myanimelist.net/manga/",
+		"nsfw": "hide"
+	},
+	"imageOptimization": {
+		"formats": "webp",
+		"quality": 85,
+		"noReferrerDomains": [
+			"*.hdslb.com",
+			"*.bilibili.com",
+			"*.myanimelist.net",
+			"*.vndb.org"
+		]
+	},
+	"feed": {
+		"contentMode": "full"
+	},
+	"lang": "zh_CN",
+	"pages": {
+		"friends": true,
+		"guestbook": true,
+		"dynamic": true,
+		"projects": true,
+		"gallery": true,
+		"booknav": true,
+		"bilibili": false,
+		"bangumi": false,
+		"vndb": false,
+		"mal": false,
+		"sponsor": true
+	}
+}
